@@ -22,6 +22,9 @@ author: Kevin Joe
 navbar-links:
   About Me: "aboutme"
 
+# Text for the link in the top-left corner of the navbar (defaults to the title)
+navbar-brand-text: "Home"
+
 ################
 # --- Logo --- #
 ################
