@@ -1,16 +1,12 @@
 ---
 layout: page
 title: About me
-subtitle: Who I am and what I get up to
+# subtitle: Who I am and what I get up to
 ---
 
-My name is Inigo Montoya. I have the following qualities:
+My name is Kevin Joe and I sometimes do stuff and post things here. I studied electrical and computer engineering, mainly focusing on wireless communications. In the process of learning about wireless comms, other related topics piqued my interest like data science, traditional (and basic) machine learning, probability, and image processing. 
 
-- I rock a great mustache
-- I'm extremely loyal to my family
+Outside of my technical work, I play tennis (4.0 - 4.5) and an avid fan, enjoy board games and video games, and an average collector.
 
-What else do you need?
-
-### My story
-
-To be honest, I'm having some trouble remembering right now, so why don't you just watch [my movie](https://en.wikipedia.org/wiki/The_Princess_Bride_%28film%29) and it will answer **all** your questions.
+With increase popularity of AI, I must mention that some of my work has been aided by AI. I will comment on posts specifically to the extent of AI usage. 
+ 
