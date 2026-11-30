@@ -5,7 +5,7 @@ subtitle: Predicting a LLama's rundle from their season stats with a neural netw
 tags: [trivia, data analysis, machine learning]
 ---
 
-## Introduction
+## I. Introduction
 
 LearnedLeague is an online trivia league where players, known as LLamas, face off against each other every business day to see who can score more points from the 6 given trivia questions. The difference between LearnedLeague and other trivia leagues is that the LLama sets the scoring rubric for their opponent, meaning not only does a LLama have to answer questions, they have to guess what their opponent might also answer correctly and set the scoring rubric against it. More often than not, if a LLama answers more questions correctly than their opponent, they will win. But by playing bad defense (setting a bad scoring rubric), they could still lose. This is truly the beauty of LearnedLeague because if it was just answering 6 random questions every day, it would get boring and not interactive.
 
@@ -13,9 +13,9 @@ With thousands of LLamas playing each season, there is a distribution of skill, 
 
 The objective of this paper is there is a relationship between a LLama's statistics and their rundle. My plan is to use machine learning to predict a LLama's rundle based on their stats from a season. My expectation is that there are clear differences between the stats of a Rundle A LLama and a Rundle E LLama, but could this ML model notice the difference between a LLama in Rundle D and E? What about a LLama that is clearly in too high or too low of a rundle? The rest of the paper explores how I cleaned up data from LearnedLeague, the method of training the neural network, results, and concluding remarks.
 
-## Methods
+## II. Methods
 
-### Cleaning the Data
+### A. Cleaning the Data
 
 From the LearnedLeague website, I scraped the end-of-season stats of the entire league from season 91 through 99\. The stats from the files include wins, losses, ties, rundle, and a lot more. For this model, I focused on the stats in Table I, as I thought they were most indicative of a good LLama. The descriptions are directly from the LearnedLeague website.
 
@@ -56,15 +56,15 @@ The number of LLamas and average stats of each rundle can be seen in Table II. R
 | 98 | 29508 | 75.61 | 1.29 | 30.84 | 75.61 | 0.66 | 13.83 |
 | 99 | 30300 | 71.65 | 1.28 | 30.31 | 71.65 | 0.66 | 14.06 |
 
-### Training the Neural Network
+### B. Training the Neural Network
 
-Machine learning in my opinion is handwavy, so the description of the training model will also be handwavy. Using MATLAB \[1\], I set up a regression neural network with 10 layers. I input the features mentioned in Table I with the Rundles 1 through 5 as the label. The training used Levenberg-Marquardt backpropagation. The model outputs a rundle estimate as a real number.
+Machine learning in my opinion is handwavy, so the description of the training model will also be handwavy. Using MATLAB \[1\], I set up a regression neural network with 1 hidden layer of 10 neurons. I input the features mentioned in Table I with the Rundles 1 through 5 as the label. The training used Levenberg-Marquardt backpropagation. The model outputs a rundle estimate as a real number.
 
 The test set was put through the model to evaluate the model’s accuracy. The average error between the test set’s actual rundle and the model’s rundle estimate was \-0.0377 with a standard deviation of 0.39. I suppose that could be better but that is good enough for my book.
 
-## Results
+## III. Results
 
-### Ratings of Friends
+### A. Ratings of Friends
 
 The folks that were left out of training were JoeK, CalixtoJ, GaylordS, and HuberC2. Their stats and rundle estimate “R<sub>est</sub>” from the neural network are shown in Tables IV-VII for seasons 91-99. The rundle estimate is any real number but the whole numbers (1,2,3,4,5) refer to the average Rundle A-E LLama respectively. That means the decision points between rundles would be at the half values. For example, if there was a rundle estimate at 4.6, that would be considered Rundle E, whereas an estimate of 4.4 would be Rundle D.
 
@@ -138,7 +138,7 @@ For all four LLamas, the model was able to consistently guess the LLama’s rund
 | 99 | 54 | 1.3889 | 33 | 62 | 0.6429 | 12 | 4 | 4.3505 |
 | **AVG** | **53.56** | **1.21** | **29.67** | **53.44** | **0.68** | **18.78** | **4.78** | **4.75** |
 
-### Finding the Outliers
+### B. Finding the Outliers
 
 Amongst all LLamas in these seasons, I checked the biggest differences in actual rundle and the rundle estimate. The top 10 absolute value differences are shown in Table VIII. As mentioned earlier, if the rundle estimate is more than 0.5 away from the classification, then that person during that season performed outside of their rundle. Here is a quick explanation behind most of the LLamas in the table:
 
@@ -167,7 +167,7 @@ Amongst all LLamas in these seasons, I checked the biggest differences in actual
 | 95 | BucherA2 | 45 | 1.29 | 10 | 53 | 0.47 | 3 | 3 | 4.93 |
 | 95 | MeyerJ | 68 | 1.26 | 36 | 70 | 0.58 | 17 | 2 | 3.86 |
 
-## Conclusion
+## IV. Conclusion
 
 I was able to make some sort of model that can predict a LLama’s rundle based on their stats. There isn’t a whole lot of academic rigor coming up with this model but the point of this work was to just get something started and see what came out. Surprisingly enough, the model was relatively accurate and produced some fun results, showing off some wild situations from the past few seasons.
 
@@ -177,7 +177,7 @@ I did not include all the extensive stats from LearnedLeague itself mainly becau
 
 Lastly, I think exploring if the relationship between certain statistics can provide more context. For example, it seems like that having higher TCA would indicate a higher rundle, but the model showed that CAA paired with the TCA is more telling of the rundle than the TCA alone. For CalixtoJ’s seasons 94 and 96, his (TCA, CAA) were (68, 72\) and (70, 47\) respectively. For (68,72), the rundle estimate was 3.8 and for (70,47), his rundle estimate was 4.9. This was just one example of how two statistics together can affect the rundle estimate and I am sure that there can be a lot more pairings to uncover.
 
-## References
+## V. References
 
 1. [https\://www\.mathworks.com/help/deeplearning/ref/network.train.html](https://www.mathworks.com/help/deeplearning/ref/network.train.html)
 2. [https\://toddwschneider.com/posts/statistical-analysis-of-learnedleague-trivia-competition](https://toddwschneider.com/posts/statistical-analysis-of-learnedleague-trivia-competition)
