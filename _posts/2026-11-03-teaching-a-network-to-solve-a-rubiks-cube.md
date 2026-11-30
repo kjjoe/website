@@ -5,6 +5,7 @@ subtitle: DeepCube vs. a beginner-method solver
 tags: [machine learning, reinforcement learning, rubiks cube]
 gh-repo: kjjoe/rubiks
 gh-badge: [star, follow]
+ai-note: Claude was used to train DeepCube and create the display on the post. 
 ---
 
 I trained a neural network to solve a Rubik's cube without ever showing it a solution, and compared it with the beginner-method solver I wrote in MATLAB a few years ago. Try both below.

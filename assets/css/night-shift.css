@@ -100,6 +100,28 @@ h1, h2, h3, h4, h5, h6 {
   display: none;
 }
 
+/* --- Post footer: AI use note (set ai-note in a post's front matter) --- */
+
+.ai-note {
+  margin: 2.5rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-col);
+  font-size: 0.9375rem;
+  color: var(--mid-col);
+}
+.ai-note-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link-col);
+}
+.ai-note p {
+  margin: 0;
+}
+
 /* --- Light-background fixes --- */
 
 code {
@@ -118,6 +140,10 @@ table tr td {
 }
 table tr:nth-child(2n) {
   background-color: var(--surface-col);
+}
+/* Keep a table's caption (the paragraph right above it) close to the table */
+p:has(+ table) {
+  margin-bottom: 0.5rem;
 }
 .blog-post blockquote {
   border-left-color: var(--link-col);

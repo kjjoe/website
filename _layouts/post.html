@@ -43,6 +43,13 @@ layout: base
         {{ content }}
       </div>
 
+      {% if page.ai-note %}
+        <aside class="ai-note">
+          <span class="ai-note-label">AI use</span>
+          {{ page.ai-note | markdownify }}
+        </aside>
+      {% endif %}
+
       {% if page.tags.size > 0 %}
         <div class="blog-tags">
           <span>Tags:</span>

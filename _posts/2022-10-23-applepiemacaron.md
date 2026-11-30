@@ -1,6 +1,7 @@
 ---
 title: "Apple Pie Macaron"
 date: 2022-10-23
+tags: [baking, cooking]
 ---
 
 I got into baking macarons last year because they are expensive and I like eating them so much. 
